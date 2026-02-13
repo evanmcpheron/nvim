@@ -8,7 +8,7 @@ return {
   },
   filesystem = {
     filtered_items = {
-      hide_by_name = { "node_modules", ".git" },
+      hide_by_name = { "package-lock.json", "node_modules", ".git" },
       hide_dotfiles = false,
       hide_gitignored = true,
     },
