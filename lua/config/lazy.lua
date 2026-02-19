@@ -1,4 +1,3 @@
--- Bootstrap lazy.nvim (plugin manager)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -14,6 +13,9 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+
+_G.LeanVim = require("util")
+
 -- Load core editor config before plugins
 require("config.options")
 require("config.keymaps")
@@ -21,7 +23,7 @@ require("config.autocmds")
 
 require("lazy").setup({
   spec = {
-    { import = "plugins" },
+    {  import = "plugins" },
   },
   defaults = {
     lazy = true, -- lazy-load by default; plugins can opt-out

@@ -5,6 +5,9 @@ local g = vim.g
 g.mapleader = " "
 g.maplocalleader = "\\"
 
+g.leanvim_picker = "snacks" -- "snacks" | "telescope" | "fzf"
+g.autoformat = true
+
 -- Basics
 opt.number = true
 opt.relativenumber = true

@@ -4,6 +4,8 @@ return {
   { import = "plugins.dashboard" },
   { import = "plugins.core" },
   { import = "plugins.ui" },
+  { import = "plugins.snacks" },
+  { import = "plugins.fzf" },
   { import = "plugins.telescope" },
   { import = "plugins.treesitter" },
   { import = "plugins.lsp" },

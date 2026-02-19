@@ -190,6 +190,7 @@ return {
       vim.api.nvim_create_autocmd("User", {
         pattern = "MiniStarterClosed",
         callback = function()
+          _G.LeanVim.print("TESTING")
           vim.opt.showtabline = 2
         end,
       })
