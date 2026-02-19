@@ -1,0 +1,148 @@
+local Meta = require("lazy.core.meta")
+local Plugin = require("lazy.core.plugin")
+
+---@class leanvim.util.plugin
+local M = {}
+
+---@type string[]
+M.core_imports = {}
+M.handle_defaults = true
+
+M.lazy_file_events = { "BufReadPost", "BufNewFile", "BufWritePre" }
+
+---@type table<string, string>
+M.deprecated_extras = {
+  ["leanvim.plugins.extras.formatting.conform"] = "`conform.nvim` is now the default **LeanVim** formatter.",
+  ["leanvim.plugins.extras.linting.nvim-lint"] = "`nvim-lint` is now the default **LeanVim** linter.",
+  ["leanvim.plugins.extras.ui.dashboard"] = "`dashboard.nvim` is now the default **LeanVim** starter.",
+  ["leanvim.plugins.extras.coding.native_snippets"] = "Native snippets are now the default for **Neovim >= 0.10**",
+  ["leanvim.plugins.extras.ui.treesitter-rewrite"] = "Disabled `treesitter-rewrite` extra for now. Not ready yet.",
+  ["leanvim.plugins.extras.ui.treesitter-main"] = "the `nvim-treesitter` main branch is now used by default",
+  ["leanvim.plugins.extras.coding.mini-ai"] = "`mini.ai` is now a core LeanVim plugin (again)",
+  ["leanvim.plugins.extras.lazyrc"] = "local spec files are now a lazy.nvim feature",
+  ["leanvim.plugins.extras.editor.trouble-v3"] = "Trouble v3 has been merged in main",
+  ["leanvim.plugins.extras.lang.python-semshi"] = [[The python-semshi extra has been removed,
+  because it's causing too many issues.
+  Either use `basedpyright`, or copy the [old extra](https://github.com/LeanVim/LeanVim/blob/c1f5fcf9c7ed2659c9d5ac41b3bb8a93e0a3c6a0/lua/leanvim/plugins/extras/lang/python-semshi.lua#L1) to your own config.
+  ]],
+}
+M.renamed_extras = {
+  ["leanvim.plugins.extras.lang.omnisharp"] = "leanvim.plugins.extras.lang.dotnet",
+}
+
+M.deprecated_modules = {}
+
+---@type table<string, string>
+M.renames = {
+  ["windwp/nvim-spectre"] = "nvim-pack/nvim-spectre",
+  ["jose-elias-alvarez/null-ls.nvim"] = "nvimtools/none-ls.nvim",
+  ["null-ls.nvim"] = "none-ls.nvim",
+  ["romgrk/nvim-treesitter-context"] = "nvim-treesitter/nvim-treesitter-context",
+  ["glepnir/dashboard-nvim"] = "nvimdev/dashboard-nvim",
+  ["markdown.nvim"] = "render-markdown.nvim",
+  ["williamboman/mason.nvim"] = "mason-org/mason.nvim",
+  ["williamboman/mason-lspconfig.nvim"] = "mason-org/mason-lspconfig.nvim",
+}
+
+function M.save_core()
+  if vim.v.vim_did_enter == 1 then
+    return
+  end
+  M.core_imports = vim.deepcopy(require("lazy.core.config").spec.modules)
+end
+
+function M.setup()
+  M.fix_imports()
+  M.fix_renames()
+  M.lazy_file()
+  table.insert(package.loaders, function(module)
+    if M.deprecated_modules[module] then
+      LeanVim.warn(
+        ("`%s` is no longer included by default in **LeanVim**.\nPlease install the `%s` extra if you still want to use it.")
+        :format(
+          module,
+          M.deprecated_modules[module]
+        ),
+        { title = "LeanVim" }
+      )
+      return function() end
+    end
+  end)
+end
+
+function M.extra_idx(name)
+  local Config = require("lazy.core.config")
+  for i, extra in ipairs(Config.spec.modules) do
+    if extra == "leanvim.plugins.extras." .. name then
+      return i
+    end
+  end
+end
+
+function M.lazy_file()
+  -- Add support for the LazyFile event
+  local Event = require("lazy.core.handler.event")
+
+  Event.mappings.LazyFile = { id = "LazyFile", event = M.lazy_file_events }
+  Event.mappings["User LazyFile"] = Event.mappings.LazyFile
+end
+
+function M.fix_imports()
+  local defaults ---@type table<string, LeanVimDefault>
+  Plugin.Spec.import = LeanVim.inject.args(Plugin.Spec.import, function(_, spec)
+    if M.handle_defaults and LeanVim.config.json.loaded then
+      -- extra disabled by defaults?
+      defaults = defaults or LeanVim.config.get_defaults()
+      local def = defaults[spec.import]
+      if def and def.enabled == false then
+        return false
+      end
+    end
+    local rename = M.renamed_extras[spec.import]
+    if rename then
+      LeanVim.warn(
+        ("The extra `%s` was renamed to `%s`.\nPlease update your config for `%s`"):format(
+          spec.import,
+          rename,
+          spec.importing or "LeanVim"
+        ),
+        { title = "LeanVim" }
+      )
+      spec.import = rename
+    end
+    local dep = M.deprecated_extras[spec and spec.import]
+    if dep then
+      dep = dep .. "\n" .. "Please remove the extra from `leanvim.json` to hide this warning."
+      LeanVim.warn(dep, { title = "LeanVim", once = true, stacktrace = true, stacklevel = 6 })
+      return false
+    end
+  end)
+end
+
+function M.fix_renames()
+  ---@param plugin LazyPluginSpec
+  Meta.add = LeanVim.inject.args(Meta.add, function(self, plugin)
+    if type(plugin) == "table" then
+      local name = plugin[1]
+      if not name then
+        return
+      end
+      if name:find("echasnovski") then
+        M.renames[name] = name:gsub("echasnovski", "nvim-mini")
+      end
+      if M.renames[name] then
+        LeanVim.warn(
+          ("Plugin `%s` was renamed to `%s`.\nPlease update your config for `%s`"):format(
+            plugin[1],
+            M.renames[plugin[1]],
+            self.importing or "LeanVim"
+          ),
+          { title = "LeanVim" }
+        )
+        plugin[1] = M.renames[name]
+      end
+    end
+  end)
+end
+
+return M

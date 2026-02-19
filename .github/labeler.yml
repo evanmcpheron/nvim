@@ -1,0 +1,19 @@
+core:
+  - all:
+      - changed-files:
+          - any-glob-to-any-file: "lua/leanvim/**"
+          - all-globs-to-all-files: "!lua/leanvim/plugins/**"
+
+core-plugins:
+  - all:
+      - changed-files:
+          - any-glob-to-any-file: "lua/leanvim/plugins/**"
+          - all-globs-to-all-files: "!lua/leanvim/plugins/extras/**"
+
+extras:
+  - changed-files:
+      - any-glob-to-any-file: "lua/leanvim/plugins/extras/**"
+
+extras-lang:
+  - changed-files:
+      - any-glob-to-any-file: "lua/leanvim/plugins/extras/lang/**"
