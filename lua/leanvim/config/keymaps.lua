@@ -89,7 +89,13 @@ map("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Commen
 map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Above" })
 
 -- lazy
-map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
+map("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Lazy" })
+map("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "Lazy Sync" })
+map("n", "<leader>lc", "<cmd>Lazy clean<cr>", { desc = "Lazy Clean" })
+map("n", "<leader>li", "<cmd>Lazy install<cr>", { desc = "Lazy Install" })
+map("n", "<leader>lu", "<cmd>Lazy update<cr>", { desc = "Lazy Update" })
+map("n", "<leader>le", "<cmd>LazyExtras<cr>", { desc = "Lazy Extras" })
+map("n", "<leader>lm", "<cmd>Mason<cr>", { desc = "Mason" })
 
 -- new file
 map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
