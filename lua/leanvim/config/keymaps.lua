@@ -1,4 +1,3 @@
-print("TESTING")
 -- use `map` instead
 local map = LeanVim.safe_keymap_set
 

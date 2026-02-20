@@ -111,8 +111,8 @@ return {
           local function enabled(feat, query)
             local f = opts[feat] or {} ---@type leanvim.TSFeat
             return f.enable ~= false
-                and not (type(f.disable) == "table" and vim.tbl_contains(f.disable, lang))
-                and LeanVim.treesitter.have(ft, query)
+              and not (type(f.disable) == "table" and vim.tbl_contains(f.disable, lang))
+              and LeanVim.treesitter.have(ft, query)
           end
 
           -- highlighting
