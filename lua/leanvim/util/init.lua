@@ -16,6 +16,7 @@ local LazyUtil = require("lazy.core.util")
 ---@field mini leanvim.util.mini
 ---@field pick leanvim.util.pick
 ---@field cmp leanvim.util.cmp
+---@field comment leanvim.util.comment
 ---@field deprecated leanvim.util.deprecated
 local M = {}
 M.deprecated = require("leanvim.util.deprecated")

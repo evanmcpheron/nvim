@@ -2,7 +2,6 @@
   "extras": [
     "leanvim.plugins.extras.ai.copilot",
     "leanvim.plugins.extras.coding.comment",
-    "leanvim.plugins.extras.editor.harpoon2",
     "leanvim.plugins.extras.lang.json",
     "leanvim.plugins.extras.lang.markdown",
     "leanvim.plugins.extras.ui.smear-cursor",

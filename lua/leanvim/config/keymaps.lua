@@ -1,7 +1,5 @@
--- This file is automatically loaded by leanvim.config.init
-
--- DO NOT USE `LeanVim.safe_keymap_set` IN YOUR OWN CONFIG!!
--- use `vim.keymap.set` instead
+print("TESTING")
+-- use `map` instead
 local map = LeanVim.safe_keymap_set
 
 -- better up/down
@@ -222,3 +220,34 @@ map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
 -- lua
 map({ "n", "x" }, "<localleader>r", function() Snacks.debug.run() end, { desc = "Run Lua", ft = "lua" })
+
+-- Comments
+map("n", "gcA", function()
+  LeanVim.comment.toggle_comment_range(1, vim.fn.line("$"))
+end, { desc = "Toggle comment whole file" })
+
+map("n", "gcp", function()
+  local s, e = LeanVim.comment.range_from_textobj("ap")
+  LeanVim.comment.toggle_comment_range(s, e)
+end, { desc = "Toggle comment around paragraph" })
+
+map("n", "gcf", function()
+  local s, e = LeanVim.comment.range_from_textobj("af")
+  if not s then
+    vim.notify("No function text object (af) found", vim.log.levels.WARN)
+    return
+  end
+  LeanVim.comment.toggle_comment_range(s, e)
+end, { desc = "Toggle comment around function" })
+
+map("n", "gc{", function()
+  LeanVim.comment.run_visual_then("i{", "gc")
+end, { desc = "Toggle comment around { block" })
+
+map("n", "gc(", function()
+  LeanVim.comment.run_visual_then("i(", "gc")
+end, { desc = "Toggle comment around ( block" })
+
+map("n", "gc[", function()
+  LeanVim.comment.run_visual_then("i[", "gc")
+end, { desc = "Toggle comment around [ block" })
