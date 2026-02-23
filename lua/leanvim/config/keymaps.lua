@@ -1,6 +1,9 @@
 -- use `map` instead
 local map = LeanVim.safe_keymap_set
 
+map({ "n", "v" }, "B", "^")
+map({ "n", "v" }, "E", "$")
+
 -- better up/down
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 map({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
@@ -86,7 +89,7 @@ map("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Commen
 map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Above" })
 
 -- lazy
-map("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Lazy" })
+map("n", "<leader>ld", "<cmd>Lazy<cr>", { desc = "Lazy" })
 map("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "Lazy Sync" })
 map("n", "<leader>lc", "<cmd>Lazy clean<cr>", { desc = "Lazy Clean" })
 map("n", "<leader>li", "<cmd>Lazy install<cr>", { desc = "Lazy Install" })

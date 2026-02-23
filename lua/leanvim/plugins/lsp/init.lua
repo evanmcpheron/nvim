@@ -76,7 +76,7 @@ return {
             },
             -- stylua: ignore
             keys = {
-              { "<leader>cl", function() Snacks.picker.lsp_config() end,          desc = "Lsp Info" },
+              { "<leader>ci", function() Snacks.picker.lsp_config() end,          desc = "Lsp Info" },
               { "gd",         vim.lsp.buf.definition,                             desc = "Goto Definition",            has = "definition" },
               { "gr",         vim.lsp.buf.references,                             desc = "References",                 nowait = true },
               { "gI",         vim.lsp.buf.implementation,                         desc = "Goto Implementation" },
@@ -185,9 +185,9 @@ return {
       if opts.inlay_hints.enabled then
         Snacks.util.lsp.on({ method = "textDocument/inlayHint" }, function(buffer)
           if
-              vim.api.nvim_buf_is_valid(buffer)
-              and vim.bo[buffer].buftype == ""
-              and not vim.tbl_contains(opts.inlay_hints.exclude, vim.bo[buffer].filetype)
+            vim.api.nvim_buf_is_valid(buffer)
+            and vim.bo[buffer].buftype == ""
+            and not vim.tbl_contains(opts.inlay_hints.exclude, vim.bo[buffer].filetype)
           then
             vim.lsp.inlay_hint.enable(true, { bufnr = buffer })
           end
@@ -243,7 +243,7 @@ return {
       local have_mason = LeanVim.has("mason-lspconfig.nvim")
       local mason_all = have_mason
           and vim.tbl_keys(require("mason-lspconfig.mappings").get_mason_map().lspconfig_to_package)
-          or {} --[[ @as string[] ]]
+        or {} --[[ @as string[] ]]
       local mason_exclude = {} ---@type string[]
 
       ---@return boolean? exclude automatic setup
