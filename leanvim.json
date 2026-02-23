@@ -3,6 +3,7 @@
     "leanvim.plugins.extras.ai.copilot",
     "leanvim.plugins.extras.coding.comment",
     "leanvim.plugins.extras.coding.rocketlog",
+    "leanvim.plugins.extras.editor.lualine",
     "leanvim.plugins.extras.editor.neominimap",
     "leanvim.plugins.extras.lang.json",
     "leanvim.plugins.extras.lang.markdown",
