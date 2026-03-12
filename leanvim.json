@@ -1,6 +1,7 @@
 {
   "extras": [
     "leanvim.plugins.extras.ai.copilot",
+    "leanvim.plugins.extras.ai.copilot-chat",
     "leanvim.plugins.extras.coding.comment",
     "leanvim.plugins.extras.coding.mini-surround",
     "leanvim.plugins.extras.coding.rocketlog",
