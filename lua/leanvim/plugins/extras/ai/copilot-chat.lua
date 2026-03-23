@@ -59,6 +59,16 @@ return {
         desc = "Prompt Actions (CopilotChat)",
         mode = { "n", "x" },
       },
+      { "<leader>ac", ":CopilotChat<CR>", mode = "n", desc = "Open Chat (CopilotChat)" },
+      { "<leader>ae", ":CopilotChatExaplain<CR>", mode = "v", desc = "Explain Code (CopilotChat)" },
+      { "<leader>ar", ":CopilotChatReview<CR>", mode = "v", desc = "Review Code (CopilotChat)" },
+      { "<leader>af", ":CopilotChatFix<CR>", mode = "v", desc = "Fix Code (CopilotChat)" },
+      { "<leader>ao", ":CopilotChatOptimize<CR>", mode = "v", desc = "Optimize Code (CopilotChat)" },
+      { "<leader>ad", ":CopilotChatDoc<CR>", mode = "v", desc = "Document Code (CopilotChat)" },
+      { "<leader>at", ":CopilotChatTest<CR>", mode = "v", desc = "Generate Tests (CopilotChat)" },
+      { "<leader>am", ":CopilotChatCommit<CR>", mode = "v", desc = "Generate Commit Message (CopilotChat)" },
+      { "<leader>as", ":CopilotChatCommit<CR>", mode = "n", desc = "Generate Commit Message (CopilotChat)" },
+      { "<leader>al", ":CopilotChatCode<CR>", mode = "v", desc = "Generate Code (CopilotChat)" },
     },
     config = function(_, opts)
       local chat = require("CopilotChat")

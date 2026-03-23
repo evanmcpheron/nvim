@@ -140,7 +140,7 @@ return {
     opts = {
       enable = true,
       multiwindow = false,
-      max_lines = 0,
+      max_lines = 5,
       min_window_height = 0,
       line_numbers = true,
       multiline_threshold = 20,
