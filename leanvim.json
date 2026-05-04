@@ -1,5 +1,6 @@
 {
   "extras": [
+    "leanvim.plugins.extras.ai.claudecode",
     "leanvim.plugins.extras.ai.copilot",
     "leanvim.plugins.extras.ai.copilot-chat",
     "leanvim.plugins.extras.coding.comment",
@@ -10,6 +11,7 @@
     "leanvim.plugins.extras.editor.inc-rename",
     "leanvim.plugins.extras.editor.lualine",
     "leanvim.plugins.extras.editor.neominimap",
+    "leanvim.plugins.extras.formatting.prettier",
     "leanvim.plugins.extras.lang.json",
     "leanvim.plugins.extras.lang.markdown",
     "leanvim.plugins.extras.lang.typescript",

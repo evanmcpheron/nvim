@@ -1,6 +1,8 @@
 -- This file is automatically loaded by plugins.core
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
+vim.o.timeout = true
+vim.o.timeoutlen = 500
 
 -- LeanVim auto format
 vim.g.autoformat = true
