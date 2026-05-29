@@ -32,6 +32,27 @@ return {
     "folke/snacks.nvim",
     opts = {
       picker = {
+        sources = {
+          files = {
+            hidden = true,
+          },
+          grep = {
+            hidden = true,
+          },
+        },
+        exclude = {
+          "node_modules",
+          "package-lock.json",
+          ".git",
+          ".next",
+          "dist",
+          "build",
+          ".nuxt",
+          ".output",
+          "vendor",
+          "*.min.js",
+          "*.min.css",
+        },
         win = {
           input = {
             keys = {
